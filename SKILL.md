@@ -39,14 +39,17 @@ description: >-
 6. **字数与密度**：单个文字块不超过 **30 字**，拒绝大段文字墙，拆成大数字、胶囊标签、矩阵格或单行动作条。
 
 ### 3. 运行自动巡检脚本
-交付前对 `.md` / `.txt` / `.html` / `.pptx` 执行零依赖巡检脚本 [scripts/lint_ppt_copy.py](./scripts/lint_ppt_copy.py)：
+交付前对 `.md` / `.txt` / `.html` / `.pptx` 执行零依赖巡检脚本 [scripts/lint_ppt_copy.py](./scripts/lint_ppt_copy.py)（规则存放在 [rules/](./rules/)，默认加载通用包 `core`，连锁零售/门店运营场景叠加 `retail-ops`）：
 
 ```bash
+# 通用汇报检查（默认 core 包）
 python scripts/lint_ppt_copy.py <文件路径>
-# 严格模式（存在红线命中即返回退出码 1，适合 CI / 交付前闸门）
-python scripts/lint_ppt_copy.py <文件路径> --strict
+# 连锁零售 / 门店运营检查（叠加行业包 + 严格模式）
+python scripts/lint_ppt_copy.py <文件路径> --pack core,retail-ops --strict
+# 使用白名单豁免特定术语或上下文
+python scripts/lint_ppt_copy.py <文件路径> --allowlist examples/allowlist.example.json
 # 输出 JSON 便于程序化汇总
-python scripts/lint_ppt_copy.py <文件路径> --format json
+python scripts/lint_ppt_copy.py <文件路径> --pack all --format json
 ```
 
 ### 4. 逐项清理与视觉验收

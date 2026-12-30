@@ -1,0 +1,177 @@
+{
+  "name": "core",
+  "description": "Universal Chinese executive & operational PPT wording guardrails (anti-AI jargon, hype, hedging, footnotes, units).",
+  "rules": [
+    {
+      "category": "ai_jargon",
+      "severity": "error",
+      "suggestion": "删除空壳词，直接写具体动作",
+      "literals": [
+        "前移到异常发生之前",
+        "跨区域复制",
+        "机制可复用",
+        "复盘验收",
+        "前置拦截",
+        "释放时间",
+        "颗粒度",
+        "评价池",
+        "赋能",
+        "抓手",
+        "闭环",
+        "拉通",
+        "对齐",
+        "聚焦",
+        "迭代",
+        "底座",
+        "防线",
+        "造血",
+        "锁定",
+        "蓄水"
+      ]
+    },
+    {
+      "category": "ai_jargon",
+      "severity": "error",
+      "pattern": "从[“\"「][^”\"」]{1,12}[”\"」]转为[“\"「][^”\"」]{1,12}[”\"」]",
+      "suggestion": "删去“从XX转为XX”套话结构，直接写现行动作与结果"
+    },
+    {
+      "category": "exaggeration",
+      "severity": "error",
+      "suggestion": "删除夸张定性词，直接写客观数字",
+      "literals": [
+        "具备冲前基础",
+        "具备冲前能力",
+        "稳步向好",
+        "稳步拉升",
+        "持续拉升",
+        "全面达标",
+        "全年满分",
+        "全面占优",
+        "正面交锋",
+        "王牌",
+        "硬仗"
+      ]
+    },
+    {
+      "category": "replace_term",
+      "severity": "error",
+      "replacements": {
+        "根因分析": "改用“原因排查”",
+        "连续新增": "改用具体时间与数量",
+        "输送至": "改用“任”",
+        "归因": "改用“原因”",
+        "根因": "改用“原因”",
+        "纠偏": "改用“整改”",
+        "落地": "改用“执行”",
+        "压降": "改用“降低”",
+        "位列": "改用“排名”"
+      }
+    },
+    {
+      "category": "replace_term",
+      "severity": "error",
+      "pattern": "受[^，。；、\\s]{1,10}(?:拖累|影响)",
+      "suggestion": "避免推责语气，改用“出现失分 / XX 失分”"
+    },
+    {
+      "category": "replace_term",
+      "severity": "error",
+      "pattern": "修复[^，。；、\\s]{0,6}评分|评分修复",
+      "suggestion": "评分相关改用“提升”"
+    },
+    {
+      "category": "title_wrapper",
+      "severity": "error",
+      "suggestion": "删除标题空泛包装词，直接写现状或核心结果",
+      "literals": [
+        "年度经营结论",
+        "现状与延续",
+        "执行摘要",
+        "扩张质量",
+        "排名节奏"
+      ]
+    },
+    {
+      "category": "colloquial",
+      "severity": "error",
+      "suggestion": "口语表达改写成克制书面短语",
+      "literals": [
+        "非常缺人",
+        "边干边带",
+        "恩威并施",
+        "拉群接龙",
+        "顶得住",
+        "跟到底",
+        "得劲儿",
+        "搞一下",
+        "卡严"
+      ]
+    },
+    {
+      "category": "ai_hedging_or_invented",
+      "severity": "error",
+      "replacements": {
+        "客观因素不作为推责理由": "删除 AI 防杠端水句，客观原因与扣分项分开直陈",
+        "仍以人工核对为准": "删除 AI 防杠端水补丁",
+        "不作为推责理由": "删除 AI 防杠端水句",
+        "责任心不足": "不替一线扣主观帽子，直接陈述未执行的具体事实",
+        "流于形式": "不替一线扣主观帽子，直接陈述未执行的具体事实",
+        "防止回流": "改用“整改后持续复查，未再出现同类问题”",
+        "经过还原": "改用“事件经过”或直接列事实",
+        "巩固计划": "直接写“整改与复查安排”",
+        "无回流": "改用“未再复发 / 复查正常”"
+      }
+    },
+    {
+      "category": "footnote_leak",
+      "severity": "error",
+      "suggestion": "核数过程与来源注释不带上页面，移出正文与页脚",
+      "literals": [
+        "月度算术平均",
+        "口径说明",
+        "数据来源",
+        "数据口径",
+        "公开采集",
+        "不含某日",
+        "过程监测",
+        "待核对",
+        "待补值",
+        "待填",
+        "留空"
+      ]
+    },
+    {
+      "category": "footnote_leak",
+      "severity": "error",
+      "pattern": "[（(]\\s*来源\\s*[:：]",
+      "suggestion": "删除页面/图注里的“（来源：…）”注释"
+    },
+    {
+      "category": "footnote_leak",
+      "severity": "error",
+      "pattern": "[（(]\\s*总监\\s*[:：]",
+      "suggestion": "归属组织只写部门和区域，删去多余“（总监：…）”括号"
+    },
+    {
+      "category": "footnote_leak",
+      "severity": "error",
+      "pattern": "按[^，。；\\n]{1,12}口径排除",
+      "suggestion": "删除“按 XX 口径排除……”式自我解释句"
+    },
+    {
+      "category": "unit_style",
+      "severity": "error",
+      "replacements": {
+        "个百分点": "百分数变动统一写“%”，不写“个百分点”"
+      }
+    },
+    {
+      "category": "unit_style",
+      "severity": "error",
+      "pattern": "(?<![A-Za-z])pp(?![A-Za-z])",
+      "flags": "i",
+      "suggestion": "百分数变动统一写“%”，不使用“pp”"
+    }
+  ]
+}

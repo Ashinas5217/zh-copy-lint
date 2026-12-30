@@ -1,0 +1,57 @@
+{
+  "name": "retail-ops",
+  "description": "Chain-store & retail operations industry pack (store terminology, food-safety/audit phrasing, anti-tech-leak rules).",
+  "rules": [
+    {
+      "category": "replace_term",
+      "severity": "error",
+      "replacements": {
+        "管理人才输出": "改用“店长培养 / 经理培养”",
+        "人才复制": "改用“店长培养 / 经理培养”",
+        "稳住人员梯队": "改用“保障人员梯队”",
+        "加密巡店": "改用“增加巡店频次”",
+        "接区首年": "改用具体时间段（如“本年 Q1 接手后”）",
+        "督导": "改用“经理”",
+        "存量": "改用具体门店对象（如“老店”）"
+      }
+    },
+    {
+      "category": "ai_hedging_or_invented",
+      "severity": "error",
+      "replacements": {
+        "不依赖单屏机弹窗": "删除 AI 防杠补丁句",
+        "备货占台无区隔": "改用门店真实表达，如“未开封常温物料放置操作台面”",
+        "到店必查问责": "改用真实管理动作，如“经理到店检查并对异常项通报”",
+        "扫码走形式": "不替一线扣主观帽子，直接写“班次漏扫码”等客观事实",
+        "巡查偏粗": "改用“巡店检查不到位”",
+        "触发红码": "改用“扫出红码”"
+      }
+    },
+    {
+      "category": "tech_or_abbrev",
+      "severity": "error",
+      "replacements": {
+        "回放监控": "只写业务排查与管理动作，不写技术前置步骤",
+        "机位初筛": "只写业务排查内容，不写技术前置步骤",
+        "监控回看": "只写业务排查内容，不写技术前置步骤",
+        "识别提速": "不写底层技术优化词，聚焦业务频次与结果",
+        "遮挡识别": "不写底层视觉技术词",
+        "代填小程序": "内部脚本动作不放台面",
+        "文档归档": "内部辅助脚本不放台面",
+        "着装与播报": "改用完整业务表达"
+      }
+    },
+    {
+      "category": "tech_or_abbrev",
+      "severity": "error",
+      "pattern": "\\d+\\s*店全覆",
+      "suggestion": "改用完整表达“覆盖全区全部门店”或“覆盖全区 N 家门店”"
+    },
+    {
+      "category": "tech_or_abbrev",
+      "severity": "error",
+      "pattern": "(?:早班|晚班)\\s*\\d+\\s*项",
+      "suggestion": "写明具体检查内容，不用生硬简称"
+    }
+  ]
+}
