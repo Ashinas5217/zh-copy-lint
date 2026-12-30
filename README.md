@@ -1,8 +1,8 @@
-# ppt-wording-guard
+# zh-copy-lint
 
 **English** | [简体中文](./README.zh-CN.md)
 
-An Agent Skill and zero-dependency Python CLI linter for keeping Chinese executive and operational slide decks concise, objective, and free of AI-generated jargon.
+An Agent Skill and zero-dependency Python CLI linter for keeping Chinese business copy, operational docs, and slide decks concise, objective, and free of AI-generated jargon.
 
 Built for annual reviews, business retrospectives, quality/food-safety reviews, and single-file HTML or PowerPoint decks (`.pptx`, `.html`, `.md`, `.txt`).
 
@@ -17,12 +17,12 @@ AI-drafted Chinese business slides tend to share six recurring flaws:
 5. **Internal audit trails and technical details leaked onto slides**: `（来源：…）`, `口径说明`, `待核对`, `月度算术平均`, `机位初筛`, `识别提速`.
 6. **Walls of text**: slide blocks packed with 60+ characters instead of scannable numbers, tags, or single-line action items.
 
-`ppt-wording-guard` separates **universal rules** from **industry rule packs**, supports a flexible **allowlist**, and runs with Python 3 standard library only.
+`zh-copy-lint` separates **universal rules** from **industry rule packs**, supports a flexible **allowlist**, and runs with Python 3 standard library only.
 
 ## Repository Layout
 
 ```text
-ppt-wording-guard/
+zh-copy-lint/
 ├── SKILL.md                              # Agent Skill entry (frontmatter + 4-step workflow)
 ├── README.md                             # English README
 ├── README.zh-CN.md                       # Chinese README (简体中文)
@@ -104,14 +104,14 @@ Three ways to exempt legitimate domain terms without weakening the whole ruleset
 ### 4. Install as an Agent Skill
 
 ```bash
-git clone https://github.com/Ashinas5217/ppt-wording-guard.git ~/.agents/skills/ppt-wording-guard
+git clone https://github.com/Ashinas5217/zh-copy-lint.git ~/.agents/skills/zh-copy-lint
 ```
 
 | Tool / Platform | Skill Directory |
 | --- | --- |
-| **Claude Code** | `~/.claude/skills/ppt-wording-guard/` or `<repo>/.claude/skills/ppt-wording-guard/` |
-| **Antigravity / `.agents`** | `~/.agents/skills/ppt-wording-guard/` or `<repo>/.agents/skills/ppt-wording-guard/` |
-| **Orca** | `<bot-home>/skills/ppt-wording-guard/` |
+| **Claude Code** | `~/.claude/skills/zh-copy-lint/` or `<repo>/.claude/skills/zh-copy-lint/` |
+| **Antigravity / `.agents`** | `~/.agents/skills/zh-copy-lint/` or `<repo>/.agents/skills/zh-copy-lint/` |
+| **Orca** | `<bot-home>/skills/zh-copy-lint/` |
 | **Codex / Cursor** | Reference `SKILL.md` and `references/` in your project instructions |
 
 ## Core Rules at a Glance

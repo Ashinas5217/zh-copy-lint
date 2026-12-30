@@ -1,5 +1,5 @@
 ---
-name: ppt-wording-guard
+name: zh-copy-lint
 description: >-
   Enforce concise, objective, anti-AI-jargon Chinese wording and layout rules
   for executive/operational PPTs, annual reviews, business retrospectives, and
@@ -8,7 +8,7 @@ description: >-
   tables, speaker notes, or .pptx/.html/.md deck copy.
 ---
 
-# PPT 措辞与去 AI 味守卫（ppt-wording-guard）
+# 中文文案去 AI 味巡检守卫（zh-copy-lint）
 
 用于在起草、改写、审校述职报告、经营复盘、质量/食安复盘和 HTML 演示稿时，统一采用**克制、客观、无 AI 腔的真实书面业务短语**。
 

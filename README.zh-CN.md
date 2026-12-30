@@ -1,8 +1,8 @@
-# ppt-wording-guard
+# zh-copy-lint
 
 [English](./README.md) | **简体中文**
 
-一套面向**述职报告、经营复盘、专题复盘 PPT / HTML 演示稿**的**去 AI 味措辞规范 + 零依赖 Python 自动巡检 CLI**，同时采用标准 Agent Skill 结构，可直接接入 Claude Code、Codex、Antigravity、Cursor、Orca 或 CI 流程。
+一套面向**中文文案、经营复盘、述职材料及演示稿**的**去 AI 味措辞规范 + 零依赖 Python 自动巡检 CLI**，同时采用标准 Agent Skill 结构，可直接接入 Claude Code、Codex、Antigravity、Cursor、Orca 或 CI 流程。
 
 ## 解决什么问题
 
@@ -20,7 +20,7 @@ AI 起草中文汇报材料时，最常见 6 类“一眼假”问题：
 ## 仓库结构
 
 ```text
-ppt-wording-guard/
+zh-copy-lint/
 ├── SKILL.md                              # 标准 Agent Skill 入口（frontmatter + 4 步工作流）
 ├── README.md                             # 英文说明
 ├── README.zh-CN.md                       # 中文说明（本文件）
@@ -102,14 +102,14 @@ python -m unittest discover -s tests -v
 ### 4. 作为 Agent Skill 安装
 
 ```bash
-git clone https://github.com/Ashinas5217/ppt-wording-guard.git ~/.agents/skills/ppt-wording-guard
+git clone https://github.com/Ashinas5217/zh-copy-lint.git ~/.agents/skills/zh-copy-lint
 ```
 
 | 工具 / 平台 | 推荐放置路径 |
 | --- | --- |
-| **Claude Code** | `~/.claude/skills/ppt-wording-guard/` 或 `<项目>/.claude/skills/ppt-wording-guard/` |
-| **Antigravity / 通用 `.agents`** | `~/.agents/skills/ppt-wording-guard/` 或 `<项目>/.agents/skills/ppt-wording-guard/` |
-| **Orca** | `<bot-home>/skills/ppt-wording-guard/` |
+| **Claude Code** | `~/.claude/skills/zh-copy-lint/` 或 `<项目>/.claude/skills/zh-copy-lint/` |
+| **Antigravity / 通用 `.agents`** | `~/.agents/skills/zh-copy-lint/` 或 `<项目>/.agents/skills/zh-copy-lint/` |
+| **Orca** | `<bot-home>/skills/zh-copy-lint/` |
 | **Codex / Cursor** | 直接引用本仓库 `SKILL.md` 与 `references/` |
 
 ## 核心规范速览
