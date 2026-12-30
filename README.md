@@ -1,90 +1,87 @@
 # ppt-wording-guard
 
-一套面向**述职报告、经营复盘、专题复盘 PPT / HTML 演示稿**的**去 AI 味措辞规范 + 自动化巡检工具**，同时采用标准 Agent Skill 目录结构，可直接接入 Claude Code、Codex、Antigravity、Cursor、OpenCode 等主流 AI 工具，或作为独立 Python CLI 接入 Git / CI 校验。
+An Agent Skill and zero-dependency Python CLI linter for keeping Chinese executive and operational slide decks concise, objective, and free of AI-generated jargon.
 
-## 解决什么问题
+Designed for annual reviews, business retrospectives, quality/food-safety reviews, and single-file HTML/PowerPoint decks (`.pptx`, `.html`, `.md`, `.txt`).
 
-AI 帮写汇报材料时最容易出现 6 类“一眼假”问题：
-1. **满屏 AI 壳词与夸张词**：`赋能`、`抓手`、`闭环`、`拉通`、`颗粒度`、`稳步向好`、`全面占优`、`王牌`、`硬仗`。
-2. **替一线扣帽子或加防杠补丁**：`扫码走形式`、`（仍以人工核对为准）`、`客观因素不作为推责理由`。
-3. **生造非业务怪词**：`备货占台无区隔`、`巡查偏粗`、`无回流`、`触发红码`、`巩固计划`。
-4. **把口语原文直接搬上页面**：`非常缺人`、`顶得住`、`边干边带`、`拉群接龙`、`跟到底`。
-5. **把核数过程和技术细节泄露到台面**：`（来源：…）`、`口径说明`、`待核对`、`月度算术平均`、`机位初筛`、`识别提速`。
-6. **Word 式文字墙**：一个卡片塞 60 字以上段落，评委扫不完。
+## Why
 
-本项目把经过多轮真实述职与复盘打磨出的**措辞红线、替换词表、正反改写库、PPT 工程验收清单**打包成一个标准仓库，并附带零依赖 Python 自动巡检脚本。
+AI-drafted Chinese business slides tend to share six recurring flaws:
 
-## 仓库结构
+1. **Empty buzzwords and hype**: `赋能`, `抓手`, `闭环`, `拉通`, `颗粒度`, `稳步向好`, `全面占优`, `王牌`, `硬仗`.
+2. **Hedging disclaimers and subjective labels**: `（仍以人工核对为准）`, `客观因素不作为推责理由`, `扫码走形式`, `流于形式`.
+3. **Invented non-operational phrases**: `备货占台无区隔`, `巡查偏粗`, `无回流`, `触发红码`, `巩固计划`.
+4. **Raw spoken phrasing pasted onto slides**: `非常缺人`, `顶得住`, `边干边带`, `拉群接龙`, `跟到底`.
+5. **Internal audit trails and technical details leaked onto slides**: `（来源：…）`, `口径说明`, `待核对`, `月度算术平均`, `机位初筛`, `识别提速`.
+6. **Walls of text**: slide blocks packed with 60+ characters instead of scannable numbers, tags, or single-line action items.
+
+`ppt-wording-guard` packages a strict wording style guide, replacement table, before/after rewrite reference, PPTX layout checklist, and a zero-dependency linter so both AI agents and CI pipelines enforce the same standard.
+
+## Repository Layout
 
 ```text
 ppt-wording-guard/
-├── SKILL.md                               # 标准 Agent Skill 入口（YAML frontmatter + 4 步工作流）
-├── README.md                              # 项目说明与安装用法
-├── LICENSE                                # MIT License
+├── SKILL.md                              # Standard Agent Skill entry (frontmatter + 4-step workflow)
+├── README.md                             # Project overview and usage
+├── LICENSE                               # MIT License
 ├── references/
-│   ├── redlines-full.md                   # 完整 7 大模块红线清单与禁用替换表
-│   ├── rewrite-examples.md                # 正反改写对照库（AI 腔/口语/怪词 → 书面人话）
-│   └── pptx-engineering-checklist.md      # PPTX 模板母版、字体绑定与 PDF 视觉验收清单
+│   ├── redlines-full.md                  # Full Chinese wording redlines & replacement table
+│   ├── rewrite-examples.md               # Before/after rewrite pairs
+│   └── pptx-engineering-checklist.md     # Slide master, CJK font binding, and PDF visual check
 ├── scripts/
-│   └── lint_ppt_copy.py                   # 零依赖 Python 3 自动巡检脚本（支持 .md/.txt/.html/.pptx）
+│   └── lint_ppt_copy.py                  # Zero-dependency Python 3 linter (.md/.txt/.html/.pptx)
 └── tests/
-    └── test_lint_ppt_copy.py              # 标准 unittest 回归单测
+    └── test_lint_ppt_copy.py             # Standard library unittest suite
 ```
 
-## 快速上手
+## Quickstart
 
-### 1. 作为独立 CLI 巡检工具使用（Python 3.9+，零第三方依赖）
+### 1. Run as a Standalone CLI Linter (Python 3.9+, stdlib only)
 
-支持直接扫描 **Markdown (`.md`)、纯文本 (`.txt`)、单文件网页演示稿 (`.html`)、PowerPoint (`.pptx`，含正文与演讲者备注)**：
+Inspects Markdown (`.md`), plain text (`.txt`), HTML slide decks (`.html`, including `<aside class="notes">`), and PowerPoint decks (`.pptx`, both slides and speaker notes):
 
 ```bash
-# 基础巡检
+# Lint a deck or directory
 python scripts/lint_ppt_copy.py path/to/deck.pptx
 
-# 严格模式（命中红线即返回非零退出码，可接 pre-commit / CI）
+# Strict mode: exit with code 1 if any error-level rule matches (for pre-commit / CI)
 python scripts/lint_ppt_copy.py path/to/deck.html --strict
 
-# 自定义单块字数阈值（默认 30 字）或输出 JSON
+# Custom per-block character threshold (default: 30) and JSON output
 python scripts/lint_ppt_copy.py path/to/outline.md --max-chars 30 --format json
 ```
 
-运行自带单测：
+Run the test suite:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-### 2. 作为 Agent Skill 安装
+### 2. Install as an Agent Skill
 
-将整个仓库目录复制到对应工具的 `skills/ppt-wording-guard/` 目录下即可自动发现：
+Clone or copy this repository into your agent's `skills/ppt-wording-guard/` directory:
 
-| 工具 / 平台 | 推荐放置路径 |
-|---|---|
-| **Claude Code** | `~/.claude/skills/ppt-wording-guard/` 或 `<项目>/.claude/skills/ppt-wording-guard/` |
-| **Antigravity / 通用 `.agents`** | `<项目>/.agents/skills/ppt-wording-guard/` 或 `~/.agents/skills/ppt-wording-guard/` |
-| **Orca Bot** | `<bot-home>/skills/ppt-wording-guard/` |
-| **Codex / Cursor** | 直接引用本仓库 `SKILL.md` 与 `references/`，或在规则文件中挂载 |
-
-示例（克隆到全局 skills 目录）：
+| Tool / Platform | Skill Directory |
+| --- | --- |
+| **Claude Code** | `~/.claude/skills/ppt-wording-guard/` or `<repo>/.claude/skills/ppt-wording-guard/` |
+| **Antigravity / `.agents`** | `~/.agents/skills/ppt-wording-guard/` or `<repo>/.agents/skills/ppt-wording-guard/` |
+| **Orca** | `<bot-home>/skills/ppt-wording-guard/` |
+| **Codex / Cursor** | Reference `SKILL.md` and `references/` in your project instructions |
 
 ```bash
 git clone https://github.com/Ashinas5217/ppt-wording-guard.git ~/.agents/skills/ppt-wording-guard
 ```
 
-## 核心规范速览
+## Core Rules at a Glance
 
-- **总原则**：页面和讲稿备注统一用克制的书面短语（`标签 + 事实 / 动作 / 结果`），不照搬口语、不加端水补丁、不替一线扣帽子。
-- **标题**：单行直给现状或结果，不把致命短板写进主标题，不用空泛包装词。
-- **数据**：已达标指标只写“达成”；百分数变动统一写 `%`（不用 `pp` / `个百分点`）；页面与页脚零来源注释、零核数尾巴；客观原因与考核扣分项分开写。
-- **业务边界**：区域自用与部门共享分开；只写业务动作，不写技术前置步骤和内部脚本；不用生硬简称。
-- **排版密度**：单个文字块 ≤ 30 字，用图形、矩阵、大数字、单行动作条替代段落墙；质量/食安复盘保留「人、机、料、法、环」标准框架。
+- **Tone**: Use concise, restrained operational phrasing (`Label + Fact / Action / Result`) across both slides and speaker notes. Never paste raw speech, hedging disclaimers, or subjective blame.
+- **Titles**: Single-line factual status or outcome. Avoid vague wrappers (`执行摘要`, `现状与延续`, `年度经营结论`) and do not lead with fatal weaknesses in the main title.
+- **Metrics**: State `达成` for met targets with no extra commentary; express percentage-point changes uniformly as `%` (never `pp` or `个百分点`); keep source footnotes and reconciliation notes off slides; separate objective constraints from audit deductions.
+- **Scope**: Report business actions and results—not internal scripts or technical preprocessing steps.
+- **Density & Layout**: Keep each slide text block within **30 characters**; replace paragraphs with KPI callouts, matrices, or single-line action rows. Preserve the standard `人、机、料、法、环` framework for quality/food-safety reviews.
 
-详细规则见 [references/redlines-full.md](./references/redlines-full.md)，改写示例见 [references/rewrite-examples.md](./references/rewrite-examples.md)。
-
-## 隐私与脱敏说明
-
-本仓库已做全量脱敏，不包含任何公司/品牌名称、个人姓名、真实门店信息、业务明细数据或本机路径，可直接公开托管至 GitHub / GitLab。
+See [references/redlines-full.md](./references/redlines-full.md) for the complete Chinese rulebook and [references/rewrite-examples.md](./references/rewrite-examples.md) for rewrite examples.
 
 ## License
 
-MIT
+MIT — see [LICENSE](./LICENSE).
